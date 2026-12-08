@@ -2,6 +2,14 @@ return {
   {
     'neovim/nvim-lspconfig',
     config = function()
+      vim.lsp.config('phpactor', {
+        root_markers = {
+          '.phpactor.json',
+          '.phpactor.yml',
+          '.composer.json',
+          '.git',
+        },
+      })
       vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('user_lsp_keymaps', { clear = true }),
         callback = function(event)
